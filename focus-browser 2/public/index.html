@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Focus">
+  <meta name="description" content="Ein persönlicher, ablenkungsarmer Browser.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Focus – Personal Browser</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Focus Startseite" data-page-link="home">focus<span>.</span></a>
+      <div class="top-actions">
+        <span class="status-dot" id="focus-indicator" title="Fokusmodus aus"></span>
+        <button class="icon-button" id="settings-shortcut" aria-label="Einstellungen" title="Einstellungen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <p class="eyebrow" id="today-label">DEIN RUHIGER ORT IM NETZ</p>
+          <h1>Was möchtest<br><span>du wissen?</span></h1>
+          <p class="subline">Eine Suche. Klare Ergebnisse. Keine Ablenkung.</p>
+          <form class="search-form" id="home-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="home-query" type="search" placeholder="Suchbegriff eingeben ..." autocomplete="off" required>
+            <button type="submit" aria-label="Suchen"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <div class="mode-block">
+            <p class="eyebrow">SUCHMODUS</p>
+            <div class="mode-switch" role="group" aria-label="Suchmodus">
+              <button type="button" class="mode-chip active" data-mode="normal">Normal</button>
+              <button type="button" class="mode-chip" data-mode="shopping">Shopping</button>
+              <button type="button" class="mode-chip" data-mode="research">Research</button>
+              <button type="button" class="mode-chip" data-mode="focus">Focus</button>
+            </div>
+          </div>
+          <div class="quick-row">
+            <button class="quick-chip" data-query="Wissenschaft">Wissenschaft</button>
+            <button class="quick-chip" data-query="Technologie">Technologie</button>
+            <button class="quick-chip" data-query="Psychologie">Psychologie</button>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <div class="section-heading"><div><p class="eyebrow">DEIN ZUGRIFF</p><h2>Favoriten</h2></div><button class="text-button" data-page-link="bookmarks">Alle anzeigen</button></div>
+          <div class="bookmark-grid" id="home-bookmarks"></div>
+        </section>
+
+        <section class="focus-card">
+          <div class="focus-card-copy"><p class="eyebrow">BEWUSST ONLINE</p><h2>Bleib bei dem,<br>was wichtig ist.</h2><p>Aktiviere deinen Fokusmodus und halte deine digitale Umgebung übersichtlich.</p></div>
+          <button class="pill-button" id="home-focus-toggle">Fokus aktivieren</button>
+        </section>
+      </section>
+
+      <section class="page" id="page-search">
+        <div class="page-heading"><p class="eyebrow">DEINE SUCHE</p><h1>Ergebnisse<span>.</span></h1></div>
+        <form class="search-form compact" id="results-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="results-query" type="search" placeholder="Erneut suchen ..." autocomplete="off" required>
+          <button type="submit" aria-label="Suchen"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="mode-switch results-modes" role="group" aria-label="Suchmodus">
+          <button type="button" class="mode-chip active" data-mode="normal">Normal</button>
+          <button type="button" class="mode-chip" data-mode="shopping">Shopping</button>
+          <button type="button" class="mode-chip" data-mode="research">Research</button>
+          <button type="button" class="mode-chip" data-mode="focus">Focus</button>
+        </div>
+        <div class="result-meta" id="result-meta">Suchergebnisse</div>
+        <div id="results-list" class="results-list"><div class="empty-state">Gib einen Suchbegriff ein, um zu starten.</div></div>
+      </section>
+
+      <section class="page" id="page-bookmarks">
+        <div class="page-heading"><p class="eyebrow">DEINE SAMMLUNG</p><h1>Favoriten<span>.</span></h1><p class="subline">Nur die Seiten, die du wirklich brauchst.</p></div>
+        <form class="add-form" id="bookmark-form">
+          <input id="bookmark-title" placeholder="Name der Website" required>
+          <input id="bookmark-url" type="url" placeholder="https://example.com" required>
+          <button class="pill-button" type="submit">Hinzufügen</button>
+        </form>
+        <div class="bookmark-list" id="all-bookmarks"></div>
+      </section>
+
+      <section class="page" id="page-focus">
+        <div class="page-heading"><p class="eyebrow">DIGITALE DISZIPLIN</p><h1>Fokus<span>.</span></h1><p class="subline">Gestalte eine Umgebung, die deine Aufmerksamkeit schützt.</p></div>
+        <div class="focus-status-panel">
+          <div><span class="status-dot large" id="focus-page-dot"></span><strong id="focus-state-text">Fokusmodus ist aus</strong></div>
+          <button class="pill-button" id="focus-page-toggle">Aktivieren</button>
+        </div>
+        <div class="settings-panel">
+          <div class="panel-title"><div><p class="eyebrow">FILTER</p><h2>Blockierte Domains</h2></div></div>
+          <p class="help-text">Domains werden aus deinen Favoriten und Suchergebnissen ausgeblendet. Die Sperre wirkt nicht systemweit in Safari.</p>
+          <form class="inline-form" id="blocked-form"><input id="blocked-domain" placeholder="z. B. beispiel.com" required><button type="submit" class="small-button">Hinzufügen</button></form>
+          <div id="blocked-list" class="tag-list"></div>
+        </div>
+        <div class="settings-panel">
+          <p class="eyebrow">GRUNDSATZ</p><h2>Weniger, aber gezielter.</h2>
+          <p class="help-text">Focus zeigt keine Feeds, Trending-Themen oder automatisch ausgewählten Inhalte. Du bestimmst, wonach du suchst und welche Seiten du speicherst.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><p class="eyebrow">PERSÖNLICH</p><h1>Einstellungen<span>.</span></h1></div>
+        <div class="settings-panel">
+          <p class="eyebrow">DARSTELLUNG</p><h2>Oberfläche</h2>
+          <label class="setting-row"><span>Dunkles Design</span><span class="setting-value">Standard</span></label>
+          <label class="setting-row"><span>Ergebnisse pro Suche</span><select id="result-limit"><option value="5">5 Ergebnisse</option><option value="8" selected>8 Ergebnisse</option><option value="12">12 Ergebnisse</option></select></label>
+        </div>
+        <div class="settings-panel">
+          <p class="eyebrow">SUCHQUELLEN</p><h2>Vier spezialisierte Modi</h2>
+          <p class="help-text"><strong>Normal:</strong> Websuche über Tavily. <strong>Shopping:</strong> Produktsuche über Webangebote; Preise werden nur angezeigt, wenn eine Quelle sie tatsächlich liefert. <strong>Research:</strong> wissenschaftliche Metadaten aus OpenAlex und Crossref. <strong>Focus:</strong> Websuche mit optionalem Artikel-Reader.</p>
+          <p class="help-text">Der Tavily-Schlüssel liegt ausschließlich auf dem Server. Research verwendet öffentliche APIs; ein kostenloser OpenAlex-Schlüssel kann optional als Server-Variable ergänzt werden.</p>
+        </div>
+        <div class="settings-panel">
+          <p class="eyebrow">DATEN</p><h2>Deine persönlichen Daten bleiben lokal.</h2>
+          <p class="help-text">Favoriten, blockierte Domains und Einstellungen werden auf diesem Gerät gespeichert. Suchanfragen werden an den jeweiligen Suchdienst übertragen, damit Ergebnisse geladen werden können. Der Browser speichert keine Suchhistorie auf dem Server.</p>
+          <button class="danger-button" id="reset-data">Alle lokalen Daten zurücksetzen</button>
+        </div>
+        <p class="version-label">FOCUS · PERSONAL BROWSER · VERSION 1.1</p>
+      </section>
+    </main>
+
+    <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+      <div class="reader-topbar">
+        <div><p class="eyebrow">FOCUS READER</p><h2 id="reader-title">Artikel</h2></div>
+        <button class="icon-button reader-close" id="reader-close" aria-label="Reader schließen">×</button>
+      </div>
+      <div class="reader-source" id="reader-source"></div>
+      <div class="reader-body" id="reader-body"><p>Artikel wird geladen ...</p></div>
+      <div class="reader-footer"><span>Extrahierter Artikeltext · Originalquelle bleibt verlinkt</span><a id="reader-original" href="#" target="_blank" rel="noopener noreferrer">Original öffnen ↗</a></div>
+    </dialog>
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-page-link="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-page-link="search"><span class="nav-icon">⌕</span><span>Suche</span></button>
+      <button class="nav-item" data-page-link="bookmarks"><span class="nav-icon">▱</span><span>Favoriten</span></button>
+      <button class="nav-item" data-page-link="focus"><span class="nav-icon">◉</span><span>Fokus</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

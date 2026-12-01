@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: focus-personal-browser
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: OPENALEX_API_KEY
+        sync: false
+      - key: CROSSREF_MAILTO
+        sync: false

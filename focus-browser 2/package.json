@@ -1,0 +1,16 @@
+{
+  "name": "focus-personal-browser",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Minimalistischer persönlicher Browser mit Web-, Shopping-, Research- und Focus-Suche.",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}
